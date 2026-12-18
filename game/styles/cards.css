@@ -1,0 +1,85 @@
+/* Cards: cream stock, a thick family-colour frame, a big heat cost,
+   hand-drawn art and rules text that survives a thumbnail. */
+.card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: stretch;
+  background: linear-gradient(180deg, #fffaf0, #f7ead0);
+  color: var(--ink);
+  border: 4px solid var(--fam);
+  border-radius: 14px;
+  padding: 8px 9px 9px;
+  text-align: left;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  animation: deal-in 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.card.big { width: 132px; height: 190px; flex: none; }
+.card.mini { width: 102px; height: 140px; flex: none; border-width: 3px; border-radius: 11px; padding: 6px 7px; }
+.hand-count-6 .card.big { width: 112px; }
+.hand-count-7 .card.big, .hand-count-8 .card.big { width: 98px; }
+.hand-count-6 .card-name, .hand-count-7 .card-name, .hand-count-8 .card-name { font-size: 13px; }
+.hand-count-7 .card-text, .hand-count-8 .card-text { font-size: 12px; }
+@keyframes deal-in {
+  from { transform: translateY(-18px) rotate(-3deg); }
+  to { transform: none; }
+}
+.card.playable:hover, .market-cards .card:hover {
+  transform: translateY(-14px) scale(1.05);
+  box-shadow: 0 20px 34px rgba(0,0,0,0.6), 0 0 0 3px var(--gold);
+  z-index: 5;
+}
+.card.unaffordable { filter: saturate(0.35) brightness(0.82); }
+.card-top { display: flex; align-items: center; gap: 6px; }
+.cost {
+  flex: none; width: 27px; height: 27px;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 34%, #ffd97a, #e4571d 72%);
+  color: #fff; font-size: 17px; font-weight: 900;
+  border-radius: 50% 50% 50% 6px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
+}
+.cost { text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+.card.mini .cost { width: 21px; height: 21px; font-size: 14px; }
+.card-name { flex: 1; font-size: 15.5px; font-weight: 900; line-height: 1.08; }
+.card.mini .card-name { font-size: 12.5px; }
+.card-art {
+  display: grid; place-items: center;
+  background: var(--famsoft);
+  border: 2px solid var(--fam); border-radius: 9px;
+  margin: 7px 0 6px; padding: 5px 0;
+}
+.card.mini .card-art { margin: 5px 0 4px; padding: 2px 0; }
+.card-family {
+  font-size: 11px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--fam);
+}
+.card.mini .card-family { font-size: 9.5px; }
+.card-text { font-size: 14.5px; font-weight: 700; line-height: 1.22; margin-top: 2px; }
+.card.mini .card-text { font-size: 11.5px; }
+.badge {
+  position: absolute; left: 50%; transform: translateX(-50%) rotate(-2deg);
+  font-size: 11.5px; font-weight: 900; letter-spacing: 0.04em;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.combo-badge { top: -13px; background: var(--ember); color: #fff8ea; }
+.counter-badge { bottom: -12px; background: var(--leaf); color: #fff8ea; }
+.intent-badge { top: -13px; background: #7a3b5e; color: #fff8ea; }
+.card.intent-card {
+  box-shadow: 0 0 0 3px #ffd97a, 0 0 26px rgba(255, 180, 60, 0.85), 0 10px 20px rgba(0,0,0,0.55);
+  transform: translateY(8px) scale(1.06);
+  z-index: 4;
+}
+.price-tag {
+  position: absolute; right: -7px; bottom: -9px;
+  background: var(--gold); color: #3a2403;
+  font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.45); transform: rotate(-3deg);
+}
+.key-tag {
+  position: absolute; left: -7px; bottom: -9px;
+  background: var(--ink); color: var(--cream);
+  font-size: 12px; font-weight: 900; width: 22px; height: 22px;
+  display: grid; place-items: center; border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+}
